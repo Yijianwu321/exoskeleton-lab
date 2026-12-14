@@ -17,6 +17,8 @@
   const embodiedOverlay = stage.querySelector('[data-embodied-overlay]');
   const embodiedNodes = [...stage.querySelectorAll('[data-embodied-node]')];
   const backdropEl = stage.querySelector('[data-backdrop-type]');
+  const ambienceEl = stage.querySelector('[data-stage-ambience]');
+  const ambCodeEl = stage.querySelector('[data-amb-code]');
   const leaderSvg = stage.querySelector('[data-leader-svg]');
   const leaderPath = stage.querySelector('[data-leader-path]');
   const leaderDotStart = stage.querySelector('[data-leader-dot-start]');
@@ -160,11 +162,11 @@
   }
 
   const panels = {
-    cover: stage.querySelector('[data-beat="cover"]'),
-    bci: stage.querySelector('[data-beat="bci"]'),
-    exo: stage.querySelector('[data-beat="exo"]'),
-    mobility: stage.querySelector('[data-beat="mobility"]'),
-    embodied: stage.querySelector('[data-beat="embodied"]')
+    cover: stage.querySelector('.beat-panel[data-beat="cover"]'),
+    bci: stage.querySelector('.beat-panel[data-beat="bci"]'),
+    exo: stage.querySelector('.beat-panel[data-beat="exo"]'),
+    mobility: stage.querySelector('.beat-panel[data-beat="mobility"]'),
+    embodied: stage.querySelector('.beat-panel[data-beat="embodied"]')
   };
 
   const INTRO_KEY = 'exo.preview.iter3.introSeen';
@@ -218,14 +220,55 @@
   let hoverPart = '';
   let hoverLeaveTimer = 0;
 
-  let coverFillP = 1;
+  const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const COVER_FILL_MS = 680;
+  const AMB_CLEAR_CURVE = [
+    [0.00, 72.0],
+    [0.08, 72.0],
+    [0.18, 79.0],
+    [0.36, 79.0],
+    [0.45, 34.0],
+    [0.59, 34.0],
+    [0.66, 62.0],
+    [0.82, 62.0],
+    [0.89, 37.0],
+    [1.00, 37.0]
+  ];
+  const AMB_CODES = {
+    cover: 'ACT 00',
+    bci: 'ACT 01',
+    exo: 'ACT 02',
+    mobility: 'ACT 03',
+    embodied: 'ACT 04'
+  };
+
+  let coverFillP = reducedMotionQuery.matches ? 1 : 0;
+  let coverFillStart = 0;
+  let coverWasAway = false;
 
   function resetCoverFill() {
-    coverFillP = 1;
+    coverFillP = reducedMotionQuery.matches ? 1 : 0;
+    coverFillStart = 0;
   }
 
-  function updateCoverFill() {
-    return 1;
+  function updateCoverFill(now) {
+    if (coverFillP >= 1) return 1;
+    if (!coverFillStart) coverFillStart = now;
+    const progress = clamp((now - coverFillStart) / COVER_FILL_MS, 0, 1);
+    coverFillP = 1 - Math.pow(1 - progress, 3);
+    return coverFillP;
+  }
+
+  function sampleAmbClearX(p) {
+    if (p <= AMB_CLEAR_CURVE[0][0]) return AMB_CLEAR_CURVE[0][1];
+    for (let i = 1; i < AMB_CLEAR_CURVE.length; i++) {
+      const [p0, v0] = AMB_CLEAR_CURVE[i - 1];
+      const [p1, v1] = AMB_CLEAR_CURVE[i];
+      if (p <= p1) {
+        return lerp(v0, v1, smoothstep(p0, p1, p));
+      }
+    }
+    return AMB_CLEAR_CURVE[AMB_CLEAR_CURVE.length - 1][1];
   }
 
   const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
@@ -639,11 +682,10 @@
       if (!panel) continue;
       const a = headAlphas[id];
       const b = bodyAlphas[id];
-      const enterDir = id === 'cover' ? -1 : 1;
-      const yOffset = (1 - a) * (id === 'cover' ? 22 : 14) * enterDir;
+      const xOffset = id === 'cover' ? 0 : (1 - a) * -38;
       panel.style.setProperty('--beat-alpha', a.toFixed(4));
       panel.style.setProperty('--beat-body-alpha', b.toFixed(4));
-      panel.style.setProperty('--beat-y', `${yOffset.toFixed(2)}px`);
+      panel.style.setProperty('--beat-x', `${xOffset.toFixed(2)}px`);
       panel.classList.toggle('is-active', a > 0.30);
       if (a > bestAlpha) {
         bestAlpha = a;
@@ -666,6 +708,28 @@
     }
     stage.dataset.activeBeat = activeBeat;
 
+    // Replay staggered Cover horizontal entrance when returning from deeper acts
+    if (panels.cover) {
+      if (p > 0.085) {
+        coverWasAway = true;
+        panels.cover.classList.remove('is-cover-motion-in');
+      } else if (coverWasAway && p < 0.03) {
+        coverWasAway = false;
+        resetCoverFill();
+        requestAnimationFrame(() => panels.cover?.classList.add('is-cover-motion-in'));
+      }
+    }
+
+    // Sync Architectural Studio Ambience per scroll beat
+    if (ambienceEl) {
+      const clearX = sampleAmbClearX(p);
+      ambienceEl.dataset.ambActive = activeBeat;
+      ambienceEl.style.setProperty('--amb-clear-x', `${clearX.toFixed(1)}%`);
+      const arcShift = (activeBeat === 'exo' || activeBeat === 'embodied') ? '32vw' : '0vw';
+      ambienceEl.style.setProperty('--amb-arc-tx', arcShift);
+      if (ambCodeEl) ambCodeEl.textContent = AMB_CODES[activeBeat] || 'ACT 00';
+    }
+
     updateArmedHotspots(p);
     updateLeaderLine();
 
@@ -679,11 +743,11 @@
     if (phaseEl) phaseEl.textContent = getPhaseLabel(p);
 
     const fillProgress = {
-      cover: 1,
-      bci: clamp((p - 0.125) / (0.195 - 0.125), 0, 1),
-      exo: clamp((p - 0.39) / (0.455 - 0.39), 0, 1),
-      mobility: clamp((p - 0.62) / (0.685 - 0.62), 0, 1),
-      embodied: clamp((p - 0.845) / (0.915 - 0.845), 0, 1)
+      cover: clamp(coverFillP * (1 - smoothstep(0.012, 0.082, p)), 0, 1),
+      bci: clamp((p - 0.13) / (0.255 - 0.13), 0, 1),
+      exo: clamp((p - 0.395) / (0.505 - 0.395), 0, 1),
+      mobility: clamp((p - 0.625) / (0.73 - 0.625), 0, 1),
+      embodied: clamp((p - 0.85) / (0.945 - 0.85), 0, 1)
     };
     window.__exoFusionMotion?.sync({
       p,
@@ -717,6 +781,7 @@
     pageBody.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
     pageBody.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
 
+    updateCoverFill(now);
     renderTimeline(smoothP);
 
     const moving =
@@ -811,6 +876,9 @@
     smoothP = targetP;
 
     if (!wasInteractive) {
+      resetCoverFill();
+      panels.cover?.classList.remove('is-cover-motion-in');
+      requestAnimationFrame(() => panels.cover?.classList.add('is-cover-motion-in'));
       if (isIntroSeen() || window.scrollY > 12 || hasDeepBeatHash()) {
         introState = 'seen';
         syncIntroUI(false);

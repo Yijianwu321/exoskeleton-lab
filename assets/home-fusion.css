@@ -943,7 +943,7 @@ html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel {
   padding-top: clamp(72px, 10svh, 92px);
   padding-bottom: clamp(54px, 8svh, 74px);
   opacity: var(--beat-alpha, 0);
-  transform: translate3d(0, var(--beat-y, 14px), 0);
+  transform: translate3d(var(--beat-x, -36px), 0, 0);
   will-change: opacity, transform;
   pointer-events: none;
 }
@@ -952,6 +952,7 @@ html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel[data-beat="c
   justify-content: flex-end;
   padding-bottom: clamp(82px, 11svh, 118px);
   width: clamp(300px, 36vw, 490px);
+  transform: none;
 }
 
 html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel.is-active {
@@ -1529,13 +1530,54 @@ html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-be
   padding-inline-start: 0;
   white-space: nowrap;
   max-width: 100%;
-  background-image: none;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  -webkit-text-fill-color: #0b1013;
-  color: #0b1013;
+  --t-solid: #0b1013;
+  --t-accent: #007a96;
+  --t-dim: rgba(11, 16, 19, 0.22);
   text-shadow: none;
   font-feature-settings: "palt" 0, "kern" 1;
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"] h1:not([data-m-fill]),
+html:not(.k-motion-ready) .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"] h1 {
+  color: #0b1013;
+}
+
+/* Unified horizontal slide-in motion for Cover metadata (matches below-the-fold sections) */
+html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"] :is(.cover-top-lab, .cover-top-tag, .cover-kicker, .cover-summary) {
+  opacity: 0;
+  transform: translate3d(-26px, 0, 0);
+  transition: opacity .62s cubic-bezier(.22, 1, .36, 1), transform .74s cubic-bezier(.22, 1, .36, 1);
+}
+
+html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"] .cover-accent-rule {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity .5s ease, transform .72s cubic-bezier(.22, 1, .36, 1);
+}
+
+html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"].is-cover-motion-in :is(.cover-top-lab, .cover-top-tag) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 40ms;
+}
+
+html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"].is-cover-motion-in .cover-kicker {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 90ms;
+}
+
+html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"].is-cover-motion-in .cover-accent-rule {
+  opacity: 1;
+  transform: scaleX(1);
+  transition-delay: 210ms;
+}
+
+html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"].is-cover-motion-in .cover-summary {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 270ms;
 }
 
 html[data-lang="en"].fusion-js .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"] h1,
@@ -1620,8 +1662,14 @@ html.fusion-js .page-index .fusion-stage.is-interactive[data-active-beat="cover"
     line-height: 1.08;
     letter-spacing: -0.025em;
     font-weight: 760;
-    color: var(--studio-ink);
+    --t-solid: #0b1013;
+    --t-accent: #007a96;
+    --t-dim: rgba(11, 16, 19, 0.22);
     white-space: nowrap;
+  }
+  html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) h2:not([data-m-fill]),
+  html:not(.k-motion-ready) .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) h2 {
+    color: var(--studio-ink);
   }
   html[data-lang="en"].fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) h2 {
     font-size: clamp(2.0rem, 3.05vw, 3.05rem);
@@ -1718,7 +1766,7 @@ html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-be
   color: var(--studio-blue);
 }
 
-/* Light, airy editorial description & clean studio link */
+/* Light, airy editorial description & clean studio link (left-to-right staggered slide-in) */
 html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-desc {
   max-width: 24.5em;
   font-size: clamp(0.98rem, 1.08vw, 1.1rem);
@@ -1726,14 +1774,14 @@ html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-be
   font-weight: 420;
   color: rgba(16, 25, 30, 0.72);
   opacity: var(--beat-body-alpha, 1);
-  transform: translate3d(0, calc((1 - var(--beat-body-alpha, 1)) * 10px), 0);
+  transform: translate3d(calc((1 - var(--beat-body-alpha, 1)) * -30px), 0, 0);
   will-change: opacity, transform;
 }
 
 html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-links {
   margin-top: 22px;
   opacity: var(--beat-body-alpha, 1);
-  transform: translate3d(0, calc((1 - var(--beat-body-alpha, 1)) * 10px), 0);
+  transform: translate3d(calc((1 - var(--beat-body-alpha, 1)) * -38px), 0, 0);
   will-change: opacity, transform;
 }
 
@@ -1846,4 +1894,176 @@ html[data-lang="en"].k-motion-ready .page-index .fusion-stage:not(.is-interactiv
 .page-index .fusion-stage:not(.is-interactive) .cover-summary {
   font-size: 0.86rem;
   letter-spacing: 0.08em;
+}
+
+/* ---------- Architectural Studio Ambience Layer (enriches negative space without clutter) ---------- */
+.page-index .fusion-stage-ambience {
+  display: none;
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive .fusion-stage-ambience {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-index .amb-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 58% at var(--amb-clear-x, 72%) 46%, rgba(14, 165, 198, 0.10) 0%, rgba(14, 165, 198, 0.03) 44%, transparent 74%),
+    radial-gradient(ellipse 52% 60% at 18% 42%, rgba(92, 114, 190, 0.085) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, transparent 22%, transparent 78%, rgba(190, 198, 220, 0.22) 100%);
+  mix-blend-mode: multiply;
+}
+
+.page-index .amb-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(14, 42, 58, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 42, 58, 0.055) 1px, transparent 1px),
+    radial-gradient(circle, rgba(0, 118, 144, 0.15) 1.1px, transparent 1.2px);
+  background-size: 64px 64px, 64px 64px, 64px 64px;
+  background-position: center center;
+  -webkit-mask-image:
+    radial-gradient(ellipse 28% 58% at var(--amb-clear-x, 72%) 50%, transparent 0%, rgba(0, 0, 0, 0.22) 56%, #000 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 28% 58% at var(--amb-clear-x, 72%) 50%, transparent 0%, rgba(0, 0, 0, 0.22) 56%, #000 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.page-index .amb-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 84.5%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 3%,
+    rgba(16, 40, 56, 0.10) 20%,
+    rgba(0, 118, 144, 0.20) 50%,
+    rgba(16, 40, 56, 0.10) 80%,
+    transparent 97%
+  );
+}
+
+.page-index .amb-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  transform: translate3d(calc(var(--amb-arc-tx, 0vw) + var(--px, 0px) * -0.55), calc(var(--py, 0px) * -0.4), 0);
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.page-index .amb-arc-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: amb-spin 72s linear infinite;
+}
+
+@keyframes amb-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.page-index .amb-watermarks {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--px, 0px) * -0.85), calc(var(--py, 0px) * -0.5), 0);
+  will-change: transform;
+  -webkit-mask-image: radial-gradient(ellipse 25% 68% at var(--amb-clear-x, 72%) 50%, transparent 0%, rgba(0, 0, 0, 0.12) 54%, #000 100%);
+  mask-image: radial-gradient(ellipse 25% 68% at var(--amb-clear-x, 72%) 50%, transparent 0%, rgba(0, 0, 0, 0.12) 54%, #000 100%);
+}
+
+.page-index .amb-wm {
+  position: absolute;
+  top: 15%;
+  left: clamp(54px, 5vw, 96px);
+  font-family: "Segoe UI Variable Display", "Bahnschrift", sans-serif;
+  font-size: clamp(3.4rem, 6.6vw, 6.8rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: rgba(12, 30, 42, 0.052);
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+  transition: opacity .55s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.page-index .amb-wm[data-amb-beat="exo"],
+.page-index .amb-wm[data-amb-beat="embodied"] {
+  left: auto;
+  right: clamp(54px, 5vw, 96px);
+  transform: translate3d(18px, 0, 0);
+}
+
+.page-index .fusion-stage-ambience[data-amb-active="cover"] .amb-wm[data-amb-beat="cover"],
+.page-index .fusion-stage-ambience[data-amb-active="bci"] .amb-wm[data-amb-beat="bci"],
+.page-index .fusion-stage-ambience[data-amb-active="exo"] .amb-wm[data-amb-beat="exo"],
+.page-index .fusion-stage-ambience[data-amb-active="mobility"] .amb-wm[data-amb-beat="mobility"],
+.page-index .fusion-stage-ambience[data-amb-active="embodied"] .amb-wm[data-amb-beat="embodied"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-index .amb-edge-ticks {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  writing-mode: vertical-rl;
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: rgba(16, 36, 48, 0.36);
+}
+
+.page-index .amb-edge-ticks--left {
+  left: 18px;
+}
+
+.page-index .amb-edge-ticks--right {
+  right: 18px;
+}
+
+.page-index .amb-edge-ticks i {
+  display: inline-block;
+  width: 1px;
+  height: 44px;
+  background: rgba(0, 118, 144, 0.28);
+}
+
+@media (max-width: 1160px) {
+  .page-index .amb-edge-ticks {
+    display: none;
+  }
+}
+
+@media (max-width: 840px), (max-height: 479px), (prefers-reduced-motion: reduce) {
+  .page-index .fusion-stage-ambience {
+    display: none !important;
+  }
+  .page-index .amb-arc-ring {
+    animation: none;
+  }
+  html.k-motion-ready .page-index .fusion-stage.is-interactive .beat-panel[data-beat="cover"] :is(.cover-top-lab, .cover-top-tag, .cover-kicker, .cover-summary, .cover-accent-rule) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
