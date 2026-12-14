@@ -1,0 +1,15 @@
+/* Ordinary links stay visible in browsers with scripting disabled. */
+.site-header{position:static;height:auto;padding:15px 12px 0}
+.capsule{margin-top:0;padding:4px 14px}
+.capsule .capsule-rule,.capsule .menu,.capsule .lang-switch{display:none}
+.noscript-nav{position:relative;margin-top:12px;margin-bottom:13px}
+.noscript-nav .nav-links{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 8px;
+  border:1px solid #bdcacc;border-radius:9px;padding:5px 8px;
+}
+.noscript-nav a{display:grid;place-items:center;min-width:0;min-height:44px;padding:5px 3px;text-align:center;font-size:.88rem;color:#233b43}
+.noscript-nav a:hover,.noscript-nav a[aria-current=page]{background:#e1eded;text-decoration:underline}
+.noscript-nav h2{margin:0 0 6px;font-size:.77rem;color:#425d65;letter-spacing:.06em}
+.home .stage-inner{padding-top:30px}
+.inner .page-title{padding-top:clamp(28px,5vw,74px)}
+@media(max-width:590px){.noscript-nav .nav-links{grid-template-columns:repeat(3,minmax(0,1fr))}}

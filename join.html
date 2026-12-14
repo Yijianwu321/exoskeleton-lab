@@ -1,150 +1,173 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>加入我们 | Join us · 外骨骼实验室</title>
-<meta name="description" content="深圳技术大学中德智能制造学院 外骨骼实验室 加入我们 详情页。">
-<style>
-/* Shared light palette: blue grounds, green actions; system fonts only.
-   Geometry: 2px corners, 4px spacing base, 1440px outer grid. */
-:root{
-  color-scheme:light;
-  --bg:#FAFCFD; --bg-2:#EAF3F9;
-  --surface:#FFFFFF; --surface-2:#F2F7FB;
-  --line:rgba(23,52,71,.14); --line-2:rgba(23,52,71,.20);
-  --line-strong:rgba(23,52,71,.32);
-  --txt:#173447; --txt-2:#405F73; --txt-3:#526D80;
-  --accent:#0A705B; --accent-hi:#096B57; --accent-ink:#FFFFFF;
-  --accent-dim:rgba(11,122,99,.06); --accent-line:rgba(11,122,99,.42);
-  --radius:2px;
-  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
-  --sp-5:20px; --sp-6:24px; --sp-7:32px; --sp-8:48px;
-  --section-y:clamp(64px,7.2vw,104px);
-  --nav-h:72px; --nav-mobile-h:100px; --pad:clamp(22px,5vw,72px); --maxw:1440px;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --font:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  --mono:ui-monospace,"Cascadia Mono","Consolas","SFMono-Regular",monospace;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:16px;line-height:1.65;
-  -webkit-text-size-adjust:100%;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-p{margin:0;color:var(--txt-2);max-width:60ch}
-::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--radius)}
-[data-lang="zh"] .en{display:none !important}
-[data-lang="en"] .zh{display:none !important}
-.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
-.label{font-family:var(--mono);font-size:12px;color:var(--txt-3)}
-.ph{font-family:var(--mono);font-size:max(11px,.8em);color:var(--accent);border:1px dashed var(--accent-line);
-  border-radius:var(--radius);padding:.05em .42em;white-space:nowrap;background:var(--accent-dim)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:var(--radius);
-  font-size:14.5px;font-weight:500;border:1px solid var(--line-strong);background:var(--surface);color:var(--txt);
-  transition:background .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease),color .2s var(--ease)}
-.btn:hover{border-color:var(--accent-line);background:var(--accent-dim);color:var(--accent-hi)}
-.btn:active{transform:translateY(1px)}
-.btn--primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
-.btn--primary:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:#fff}
-.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(255,255,255,.82);
-  backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line);display:flex;align-items:center}
-.nav__in{width:100%;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);
-  display:flex;align-items:center;gap:clamp(12px,1.8vw,24px)}
-.brand{display:flex;align-items:center;gap:var(--sp-2);font-weight:600;font-size:15px;flex:0 0 auto}
-.brand:hover{color:var(--accent)}
-.brand__mark{width:26px;height:26px;border:1px solid var(--accent-line);border-radius:var(--radius);
-  display:grid;place-items:center;color:var(--accent);font-family:var(--mono);font-size:11px;background:var(--accent-dim)}
-.nav__links{display:flex;align-items:center;gap:clamp(10px,1.6vw,24px);margin-left:auto;min-width:0}
-.nav__links a{font-size:13.5px;color:var(--txt-2);padding:6px 2px;border-bottom:1px solid transparent;
-  transition:color .2s var(--ease),border-color .2s var(--ease);white-space:nowrap}
-.nav__links a:hover,.nav__links a.is-here{color:var(--txt);border-color:var(--accent)}
-.langbtn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--txt-2);background:transparent;
-  border:1px solid var(--line-strong);border-radius:var(--radius);padding:var(--sp-2) 10px;cursor:pointer;flex:0 0 auto}
-.langbtn:hover{border-color:var(--accent-line);color:var(--accent-hi)}
-main{padding-block:clamp(48px,6vw,88px)}
-.head{display:grid;gap:var(--sp-3);max-width:62ch}
-.head h1{font-size:clamp(30px,4.6vw,54px);letter-spacing:-.03em}
-.panel{margin-top:clamp(28px,3.6vw,48px);border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--surface);padding:clamp(20px,2.6vw,34px);display:grid;gap:var(--sp-4);max-width:820px}
-.panel h3{font-size:18px}
-.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2)}
-.panel li{font-size:14.5px;color:var(--txt-2);border-top:1px solid var(--line);padding-top:var(--sp-2)}
-.cta{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-7)}
-footer{border-top:1px solid var(--line);padding-block:30px;background:var(--bg-2)}
-.foot{display:flex;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap;font-family:var(--mono);
-  font-size:12px;color:var(--txt-3)}
-@media (max-width:768px){
-  .nav{height:auto} .nav__in{flex-wrap:wrap;gap:12px;padding-block:10px}
-  .brand{order:1} .langbtn{order:2;margin-left:auto}
-  .nav__links{order:3;flex:1 1 100%;margin-left:0;gap:14px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
-  .nav__links::-webkit-scrollbar{display:none} .nav__links a{font-size:13px}
-}
-
-/* Cross-page morph: this title is the homepage heading it came from. */
-@view-transition{navigation:auto}
-.head{view-transition-name:vt-join}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>加入与合作 · 人机交融实验室预览</title>
+  <script>try{if(localStorage.getItem('exo.preview.lang')==='en'){document.documentElement.lang='en';document.documentElement.dataset.lang='en';}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/preview.css">
+  <script src="assets/preview.js" defer></script>
+  <noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
 </head>
-<body>
-<header class="nav">
-  <div class="nav__in">
-    <a class="brand" href="index.html">
-      <span class="brand__mark">EX</span>
-      <span class="brand__txt"><span class="zh">外骨骼实验室</span><span class="en">Exoskeleton Lab</span></span>
-    </a>
-    <nav class="nav__links" aria-label="主导航">
-      <a href="index.html#research"><span class="zh">研究内容</span><span class="en">Research</span></a>
-      <a href="index.html#metrics"><span class="zh">成果数据</span><span class="en">Results</span></a>
-      <a href="index.html#hardware"><span class="zh">实验硬件</span><span class="en">Hardware</span></a>
-      <a href="index.html#album"><span class="zh">活动相册</span><span class="en">Gallery</span></a>
-      <a href="milestones.html"><span class="zh">重要事件</span><span class="en">Milestones</span></a>
-      <a href="index.html#team"><span class="zh">团队成员</span><span class="en">Team</span></a>
+<body class="inner page-join" data-title-en="Join &amp; Collaborate · Human-Machine Fusion Lab Preview">
+  <header class="site-header">
+    <a href="#main" class="skip" data-en="Skip to main content">跳到正文</a>
+    <div class="capsule">
+      <a class="brand" href="index.html" aria-label="人机交融实验室首页" data-en-aria="Human-Machine Fusion Lab Home" data-reserve="Human-Machine Fusion Lab">
+        <span class="brand-row">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 18h9v9h-9zM5 27 27 5M18 5h9v9M5 18v9h9"/></svg>
+          <span data-en="Human-Machine Fusion Lab">人机交融实验室</span>
+        </span>
+      </a>
+      <span class="capsule-rule" aria-hidden="true"></span>
+      <div class="lang-switch" role="group" aria-label="语言切换" data-en-aria="Language switch">
+        <button type="button" data-lang-btn="zh" aria-pressed="true" lang="zh-CN">中</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <span class="capsule-rule" aria-hidden="true"></span>
+      <details class="menu">
+        <summary data-reserve="Menu"><span class="menu-row"><span class="menu-label" data-en="Menu">菜单</span><span class="menu-icon" aria-hidden="true"></span></span></summary>
+        <nav aria-label="主导航" data-en-aria="Main navigation">
+          <div class="menu-caption" data-en="[Design Proposal] Navigation · Unreleased Draft">【设计建议】导航 · 非公开定稿</div>
+          <a href="research.html"><span class="item-no">02</span><span class="item-label" data-en="Research">研究方向</span><span class="item-arrow" aria-hidden="true">↗</span></a>
+          <a href="index.html#results"><span class="item-no">03</span><span class="item-label" data-en="Results">项目与成果</span><span class="item-arrow" aria-hidden="true">↗</span></a>
+          <a href="index.html#about"><span class="item-no">04</span><span class="item-label" data-en="Lab Introduction">实验室简介</span><span class="item-arrow" aria-hidden="true">↗</span></a>
+          <a href="index.html#milestones"><span class="item-no">06</span><span class="item-label" data-en="Timeline">重要历程</span><span class="item-arrow" aria-hidden="true">↗</span></a>
+          <a href="index.html#team"><span class="item-no">07</span><span class="item-label" data-en="Team">实验室团队</span><span class="item-arrow" aria-hidden="true">↗</span></a>
+          <a href="index.html#join"><span class="item-no">08</span><span class="item-label" data-en="Join">加入与合作</span><span class="item-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <noscript>
+    <nav class="noscript-nav bound" aria-labelledby="static-navigation">
+      <h2 id="static-navigation">站点导航</h2>
+      <div class="nav-links">
+        <a href="research.html">研究方向</a>
+        <a href="index.html#results">项目与成果</a>
+        <a href="index.html#about">实验室简介</a>
+        <a href="index.html#milestones">重要历程</a>
+        <a href="index.html#team">实验室团队</a>
+        <a href="index.html#join">加入与合作</a>
+      </div>
     </nav>
-    <button class="langbtn" id="langbtn" type="button" aria-label="切换语言 / Switch language">EN</button>
-  </div>
-</header>
-<main>
-  <div class="wrap">
-    <div class="head">
-      <span class="label zh">加入我们 详情页 · 待建</span>
-      <span class="label en">Join us page · not built yet</span>
-      <h1 class="zh">想进来做外骨骼，直接联系我们</h1>
-      <h1 class="en">Want to build exoskeletons? Reach us directly</h1>
-      <p class="zh">本轮先把首页与样板详情页（重要事件记录）定下来，这一页随后按同一套规格做，内容包含：</p>
-      <p class="en">This round settles the homepage and the sample detail page (Milestones). This page follows the same spec afterwards, carrying:</p>
+  </noscript>
+
+  <main id="main">
+    <section class="k-hero">
+      <div class="page-title bound">
+        <div class="k-hero-bar">
+          <span class="k-eyebrow ns-chapter"><span class="ns-num">08</span> <span data-en="JOIN &amp; COLLABORATE">加入与合作 / JOIN</span></span>
+          <span class="flag" data-en="[Design Proposal] Gate A · Unreleased Draft">【设计建议】闸门 A · 非公开定稿</span>
+        </div>
+        <div class="k-hero-grid">
+          <div>
+            <h1 data-en="Join &amp; Collaborate">加入与合作</h1>
+          </div>
+          <div class="k-hero-num" aria-hidden="true">08</div>
+        </div>
+        <p class="lede" data-en="Entry for prospective students, researchers, and academic/industry partners. This preview lists only verified institutional affiliation and research scopes without inventing contact emails, phones, or social handles.">面向研究参与与校企合作的资料入口。本预览仅展示已核实的机构归属与参与方向，不填补未经确认的邮箱、电话或微信号。</p>
+        <dl class="k-meta-strip">
+          <div><dt data-en="INSTITUTION">所在学校</dt><dd data-en="Shenzhen Technology University">深圳技术大学</dd></div>
+          <div><dt data-en="COLLEGE">所属学院</dt><dd data-en="Sino-German College of Intelligent Manufacturing">中德智能制造学院</dd></div>
+          <div><dt data-en="CHANNELS">联系渠道</dt><dd data-en="Pending · no fabricated contacts">待补（无虚构联络）</dd></div>
+          <div><dt data-en="OPEN TO">公开计划</dt><dd data-en="Published once confirmed">书面确认后公开</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="collaboration" class="k-band">
+      <div class="bound">
+        <header class="k-chapter-head">
+          <span class="k-chapter-id ns-item">J-01 / <em data-en="COLLABORATION &amp; TRACKS">参与形式与研究方向</em></span>
+          <span class="k-status is-verifying" data-state="verifying" data-en="Verifying">核对中</span>
+        </header>
+        <div class="k-copy">
+          <h2 data-en="Collaboration Modes &amp; Research Scope">参与形式与研究方向</h2>
+          <p data-en="Research participation and academic or industry collaboration at the Human-Machine Fusion Lab (Sino-German College of Intelligent Manufacturing, Shenzhen Technology University) center on four research tracks and existing experimental hardware platforms. Formal written guidelines are under confirmation.">人机交融实验室（深圳技术大学 · 中德智能制造学院）围绕以下四个研究方向与现有实验硬件台架开展科研与合作，正式申请与对接口径确认后公开。</p>
+          <div class="k-inline-links" aria-label="关联研究方向与硬件" data-en-aria="Related research directions and hardware">
+            <a class="k-text-link" href="research.html#dir-bci" data-en="01 / 04 · Brain–Computer Interface →">01 / 04 · 脑机接口 →</a>
+            <a class="k-text-link" href="research.html#dir-exo" data-en="02 / 04 · Exoskeleton →">02 / 04 · 外骨骼 →</a>
+            <a class="k-text-link" href="research.html#dir-mobility" data-en="03 / 04 · Intelligent Mobility →">03 / 04 · 智能移动设备 →</a>
+            <a class="k-text-link" href="research.html#dir-embodied" data-en="04 / 04 · Embodied Intelligence →">04 / 04 · 具身智能 →</a>
+            <a class="k-text-link" href="hardware.html" data-en="Experimental Hardware →">实验硬件台架 →</a>
+          </div>
+        </div>
+        <div class="k-ledger-wrap">
+          <div class="k-ledger-head">
+            <span data-en="NO.">编号</span>
+            <span data-en="MODE">合作形式</span>
+            <span data-en="NOTE">说明</span>
+            <span data-en="STATUS">状态</span>
+          </div>
+          <ol class="k-ledger" aria-label="参与与合作形式" data-en-aria="Collaboration modes">
+            <li class="k-ledger-row">
+              <span class="k-ledger-num ns-item">C-01</span>
+              <h3 class="k-ledger-title" data-en="Undergraduate Research">本科生科研</h3>
+              <p class="k-ledger-desc" data-en="Oriented toward undergraduate students participating in laboratory research and prototype tuning; specific selection rules and schedules will be published once confirmed.">面向校内本科生参与实验室研究与样机调试，具体选拔条件与时间要求待书面确认后公布。</p>
+              <span class="k-status is-verifying" data-state="verifying" data-en="Verifying">核对中</span>
+            </li>
+            <li class="k-ledger-row">
+              <span class="k-ledger-num ns-item">C-02</span>
+              <h3 class="k-ledger-title" data-en="Graduate Supervision">研究生培养</h3>
+              <p class="k-ledger-desc" data-en="Research training centered on brain–computer interfaces, wearable exoskeletons, and human–machine cooperative control; enrollment and admission notes await verification.">围绕脑机接口、穿戴外骨骼及人机协同控制方向开展研究，招生与培养口径待核对后公开。</p>
+              <span class="k-status is-verifying" data-state="verifying" data-en="Verifying">核对中</span>
+            </li>
+            <li class="k-ledger-row">
+              <span class="k-ledger-num ns-item">C-03</span>
+              <h3 class="k-ledger-title" data-en="Academic &amp; Industry Collaboration">学术与校企合作</h3>
+              <p class="k-ledger-desc" data-en="Focused on inter-university exchange and industry research collaboration; formal inquiry procedures and contact points will be listed after confirmation.">面向高校科研交流与产业合作对接，正式对接流程与对外联系人待确认后发布。</p>
+              <span class="k-status is-verifying" data-state="verifying" data-en="Verifying">核对中</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="k-band k-band--alt">
+      <div class="bound">
+        <header class="k-chapter-head">
+          <span class="k-chapter-id ns-item">J-02 / <em data-en="CONTACT">联系方式</em></span>
+          <span class="k-status is-pending" data-state="pending" data-en="Pending">待补</span>
+        </header>
+        <div class="k-asymmetric">
+          <div>
+            <h2 data-en="Contact the Lab">联系实验室</h2>
+            <p class="k-aside-copy" data-en="The laboratory is based at the Sino-German College of Intelligent Manufacturing, Shenzhen Technology University. Official contact email addresses, office room numbers, and public inquiry channels will be published here once confirmed.">实验室位于深圳技术大学中德智能制造学院。具体对外联系邮箱、办公房间号及正式联络入口核对完成后再上线展示。</p>
+          </div>
+          <dl class="fact-list">
+            <div>
+              <dt data-en="Affiliation">所属机构</dt>
+              <dd data-en-html="Shenzhen Technology University · Sino-German College of Intelligent Manufacturing<small>Human-Machine Fusion Lab</small>">深圳技术大学 · 中德智能制造学院<small>人机交融实验室</small></dd>
+            </div>
+            <div>
+              <dt data-en="Official Email &amp; Office">联系邮箱与办公地址</dt>
+              <dd><span class="k-status is-pending" data-state="pending" data-en="Pending">待补</span><small data-en="Official public email, phone, and office room number will be added only after laboratory confirmation; no placeholder contact details are displayed.">正式对外邮箱、电话及办公房间号待实验室确认后填入，不展示占位或虚构联络方式。</small></dd>
+            </div>
+            <div>
+              <dt data-en="Release Policy">对外发布计划</dt>
+              <dd><span class="k-status is-verifying" data-state="verifying" data-en="Verifying">核对中</span><small data-en="Written guidelines for undergraduate research, graduate supervision, and external collaboration will be published together after review.">面向本科生科研、研究生培养与外部合作的正式说明复核完成后统一上线。</small></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="bound footer-in">
+      <div>
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 18h9v9h-9zM5 27 27 5M18 5h9v9M5 18v9h9"/></svg>
+          <span data-en="Human-Machine Fusion Lab">人机交融实验室</span>
+        </a>
+        <p data-en="Shenzhen Technology University · Sino-German College of Intelligent Manufacturing">深圳技术大学 · 中德智能制造学院</p>
+        <small data-en="Gate A · Isolated Preview / [Design Proposal] Unreleased Draft">闸门 A · 隔离预览 / 【设计建议】非公开定稿</small>
+      </div>
     </div>
-    <div class="panel">
-      <h3 class="zh">本页要装的真实资料</h3>
-      <h3 class="en">Real material this page will hold</h3>
-      <ul>
-        <li><span class="ph">[ 待填 ]</span> <span class="zh">招收流程、时间安排与常见问题。</span><span class="en">How we take people in, the schedule and the FAQ.</span></li>
-        <li><span class="ph">[ 待填 ]</span> <span class="zh">照片与图注（可多张）</span><span class="en">Photos with captions (any number)</span></li>
-        <li><span class="ph">[ 待填 ]</span> <span class="zh">与首页该板块对应的一段总结文字</span><span class="en">A summary that matches the homepage block</span></li>
-      </ul>
-    </div>
-    <div class="cta">
-      <a class="btn btn--primary" href="index.html"><span class="zh">返回首页</span><span class="en">Back to homepage</span></a>
-      <a class="btn" href="milestones.html"><span class="zh">看样板详情页</span><span class="en">Open the sample detail page</span></a>
-    </div>
-  </div>
-</main>
-<footer>
-  <div class="wrap foot">
-    <span class="zh">深圳技术大学 中德智能制造学院 · 外骨骼实验室</span>
-    <span class="en">Exoskeleton Laboratory · Sino-German College of Intelligent Manufacturing, SZTU</span>
-    <span>&copy; <span class="ph">[ 年份 ]</span></span>
-  </div>
-</footer>
-<script>
-(function(){
-  var root=document.documentElement, btn=document.getElementById("langbtn");
-  function apply(l){root.setAttribute("data-lang",l);root.setAttribute("lang",l==="zh"?"zh-CN":"en");
-    btn.textContent = l==="zh"?"EN":"中文";}
-  btn.addEventListener("click",function(){apply(root.getAttribute("data-lang")==="zh"?"en":"zh");});
-})();
-</script>
+  </footer>
 </body>
 </html>
