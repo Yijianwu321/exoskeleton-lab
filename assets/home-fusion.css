@@ -1598,38 +1598,153 @@ html.fusion-js .page-index .fusion-stage.is-interactive[data-active-beat="cover"
   color: #16232a;
 }
 
-/* Editorial beat columns for Acts 1-4 (architectural translucent studio backing) */
-html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) {
-  width: clamp(310px, 34vw, 470px);
+/* Frameless editorial beat columns for Acts 1-4 (responsive inset, zero boxy card chrome) */
+@media (min-width: 841px) and (min-height: 480px) {
+  html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) {
+    width: clamp(300px, 28vw, 440px);
+  }
+  html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel[data-beat="bci"] {
+    left: clamp(72px, calc(20vw - 140px), 250px);
+  }
+  html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel[data-beat="mobility"] {
+    left: clamp(64px, calc(18vw - 140px), 220px);
+  }
+  html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:is([data-beat="exo"], [data-beat="embodied"]) {
+    left: 56.5%;
+    right: auto;
+    width: clamp(300px, 30vw, 450px);
+  }
+  html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) h2 {
+    margin: 0 0 18px;
+    font-size: clamp(2.6rem, 4.1vw, 4.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 760;
+    color: var(--studio-ink);
+    white-space: nowrap;
+  }
+  html[data-lang="en"].fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) h2 {
+    font-size: clamp(2.0rem, 3.05vw, 3.05rem);
+    letter-spacing: -0.024em;
+    white-space: normal;
+    text-wrap: balance;
+  }
 }
 
 html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-card {
-  padding: clamp(20px, 2vw, 28px) clamp(22px, 2.2vw, 30px);
-  border-radius: 12px;
-  border: 1px solid rgba(11, 16, 19, .06);
-  border-top: 2px solid rgba(0, 118, 144, .48);
-  background: rgba(244, 244, 251, .46);
-  -webkit-backdrop-filter: blur(12px) saturate(1.25);
-  backdrop-filter: blur(12px) saturate(1.25);
-  box-shadow: 0 10px 28px rgba(11, 16, 19, .04);
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
 }
 
-html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-desc,
-html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-links {
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-card::before {
+  display: none;
+}
+
+/* Keep hover state frameless: subtle upward poise + link emphasis without white card pop */
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="bci"] .beat-panel[data-beat="bci"] .beat-card,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="exo"] .beat-panel[data-beat="exo"] .beat-card,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="mobility"] .beat-panel[data-beat="mobility"] .beat-card,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="embodied"] .beat-panel[data-beat="embodied"] .beat-card,
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]).is-active .beat-card:hover {
+  transform: translate3d(0, -3px, 0);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="bci"] .beat-panel[data-beat="bci"] .beat-link.is-primary,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="exo"] .beat-panel[data-beat="exo"] .beat-link.is-primary,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="mobility"] .beat-panel[data-beat="mobility"] .beat-link.is-primary,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="embodied"] .beat-panel[data-beat="embodied"] .beat-link.is-primary {
+  color: var(--studio-blue);
+  border-bottom-color: var(--studio-blue);
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="bci"] .beat-panel[data-beat="bci"] .beat-link.is-primary .beat-arrow,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="exo"] .beat-panel[data-beat="exo"] .beat-link.is-primary .beat-arrow,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="mobility"] .beat-panel[data-beat="mobility"] .beat-link.is-primary .beat-arrow,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="embodied"] .beat-panel[data-beat="embodied"] .beat-link.is-primary .beat-arrow {
+  transform: translate(3px, -2px);
+}
+
+/* Inline compact eyebrow: "03  —  日常移动" */
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 0;
+  margin-bottom: 14px;
+  border-bottom: 0;
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--studio-blue);
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-num::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: rgba(0, 118, 144, .46);
+  transition: width .3s ease, background-color .3s ease;
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="bci"] .beat-panel[data-beat="bci"] .beat-num::after,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="exo"] .beat-panel[data-beat="exo"] .beat-num::after,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="mobility"] .beat-panel[data-beat="mobility"] .beat-num::after,
+html.fusion-js .page-index .fusion-stage.is-interactive[data-hover-part="embodied"] .beat-panel[data-beat="embodied"] .beat-num::after {
+  width: 42px;
+  background: var(--studio-blue);
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-kicker {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--studio-blue);
+}
+
+/* Light, airy editorial description & clean studio link */
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-desc {
+  max-width: 24.5em;
+  font-size: clamp(0.98rem, 1.08vw, 1.1rem);
+  line-height: 1.72;
+  font-weight: 420;
+  color: rgba(16, 25, 30, 0.72);
   opacity: var(--beat-body-alpha, 1);
   transform: translate3d(0, calc((1 - var(--beat-body-alpha, 1)) * 10px), 0);
   will-change: opacity, transform;
 }
 
-html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-card-hint {
-  display: none;
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-links {
+  margin-top: 22px;
+  opacity: var(--beat-body-alpha, 1);
+  transform: translate3d(0, calc((1 - var(--beat-body-alpha, 1)) * 10px), 0);
+  will-change: opacity, transform;
 }
 
-html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-card::before {
-  left: 0;
-  right: 0;
-  top: -2px;
-  border-radius: 0;
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-link.is-primary {
+  color: var(--studio-blue);
+  border-bottom: 1.5px solid rgba(0, 118, 144, .46);
+  font-weight: 600;
+}
+
+html.fusion-js .page-index .fusion-stage.is-interactive .beat-panel:not([data-beat="cover"]) .beat-card-hint {
+  display: none;
 }
 
 /* Mobile / non-interactive / reduced-motion static cover layout */
