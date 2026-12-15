@@ -30,15 +30,15 @@
     {
       id: 'bci',
       hoverKey: 'bci',
-      mode: 'float',
+      mode: 'coplanar',
       href: 'research.html#dir-bci',
-      cutout: 'assets/human-fusion/device-bci-cutout.webp',
-      from: 1.85,
-      to: 5.25,
-      zone: { x: 80.2, y: 34.5, w: 31.0, h: 27.0 },
+      cutout: 'assets/human-fusion/device-bci-cutout.webp?v=rev2',
+      from: 2.05,
+      to: 5.05,
+      zone: { x: 80.2, y: 35.5, w: 31.0, h: 27.0 },
       dot: { x: 66.1, y: 56.3 },
       pillSide: 'left',
-      float: { x: 78.2, y: 33.0, w: 35.5, liftY: -22, scale: 1.14 },
+      float: { x: 80.88, y: 36.40, w: 29.85, rot: -2.50, liftY: -6, scale: 1.068 },
       kicker: '01 · Neural',
       kickerEn: '01 · Neural',
       zh: '脑机接口头环',
@@ -110,17 +110,19 @@
   const layer = document.createElement('div');
   layer.className = 'oh-layer is-off';
 
-  /* Detached floating device containers (01 BCI, 02 Exo, 03 Mobility) */
+  /* Detached / coplanar floating device containers (01 BCI, 02 Exo, 03 Mobility) */
   const floats = new Map();
   for (const part of PARTS) {
-    if (part.mode !== 'float') continue;
+    if (part.mode !== 'float' && part.mode !== 'coplanar') continue;
     const wrap = document.createElement('div');
     wrap.className = 'oh-float-device';
     wrap.dataset.ohFloat = part.id;
+    wrap.dataset.ohMode = part.mode;
     wrap.setAttribute('aria-hidden', 'true');
     wrap.style.left = part.float.x + '%';
     wrap.style.top = part.float.y + '%';
     wrap.style.setProperty('--float-w', part.float.w + '%');
+    wrap.style.setProperty('--float-rot', (part.float.rot || 0).toFixed(2) + 'deg');
     wrap.style.setProperty('--lift-y', part.float.liftY + 'px');
     wrap.style.setProperty('--float-scale', String(part.float.scale));
 
@@ -227,7 +229,9 @@
 
     const activePart = PARTS.find(p => p.id === activeHoverId) || null;
     const floatMode = Boolean(activePart && activePart.mode === 'float');
+    const coplanarMode = Boolean(activePart && activePart.mode === 'coplanar');
     video.classList.toggle('is-device-focus', floatMode);
+    video.classList.toggle('is-device-focus-coplanar', coplanarMode);
 
     for (const [id, wrap] of floats.entries()) {
       const match = id === activeHoverId;
@@ -310,13 +314,15 @@
     a.addEventListener('focusin', () => activateZone(part.id));
     a.addEventListener('focusout', () => scheduleDeactivateZone(part.id));
     a.addEventListener('pointermove', e => {
-      if (part.mode !== 'float' || reducedMotion.matches || e.pointerType === 'touch') return;
+      if ((part.mode !== 'float' && part.mode !== 'coplanar') || reducedMotion.matches || e.pointerType === 'touch') return;
       if (activeHoverId !== part.id) return;
       const rect = a.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const nx = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
       const ny = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
-      setTilt(part.id, -ny * 5.5, nx * 6.5);
+      const mulX = part.mode === 'coplanar' ? 1.6 : 5.5;
+      const mulY = part.mode === 'coplanar' ? 2.0 : 6.5;
+      setTilt(part.id, -ny * mulX, nx * mulY);
     });
 
     layer.appendChild(a);
