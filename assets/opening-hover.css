@@ -35,10 +35,17 @@ html.fusion-js .page-index .fusion-stage.is-interactive
   filter: blur(2.6px) saturate(0.76) brightness(0.95);
 }
 
-html.fusion-js .page-index .fusion-stage.is-interactive
-  .fusion-figure.has-opening-video .fusion-opening-video.is-device-focus-coplanar {
-  opacity: 0.94;
-  filter: brightness(0.96) contrast(1.02);
+/* ---------- 01 BCI Single-Layer Live <canvas> In-Place Expansion ---------- */
+.oh-inlayer-canvas {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  will-change: contents;
+}
+
+.oh-inlayer-canvas.is-active {
+  opacity: 1;
 }
 
 html.fusion-js .page-index .fusion-stage.is-interactive
@@ -118,39 +125,6 @@ html.fusion-js .page-index .fusion-stage.is-interactive
 .oh-float-device.is-floating .oh-float-shadow {
   opacity: 0.9;
   transform: translate(-50%, 14px) scale(1);
-}
-
-/* 01 BCI coplanar slightly-upward expansion anchored to the forehead/temple plane */
-.oh-float-device[data-oh-mode="coplanar"] {
-  transform-origin: 54% 82%;
-  transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(var(--float-rot, 0deg)) scale(1);
-  transition:
-    opacity .26s cubic-bezier(.22, 1, .36, 1),
-    transform .42s cubic-bezier(.16, 1, .3, 1);
-}
-
-.oh-float-device[data-oh-mode="coplanar"].is-floating {
-  opacity: 1;
-  transform: translate(-50%, -50%) translate3d(0, var(--lift-y, -6px), 0) rotate(var(--float-rot, 0deg)) scale(var(--float-scale, 1.068));
-}
-
-.oh-float-device[data-oh-mode="coplanar"].is-floating .oh-float-lift {
-  animation: oh-coplanar-breathe 3.2s ease-in-out infinite;
-}
-
-@keyframes oh-coplanar-breathe {
-  0%, 100% { transform: translate3d(0, 0px, 0) scale(1); }
-  50%      { transform: translate3d(0, -2.5px, 0) scale(1.012); }
-}
-
-.oh-float-device[data-oh-mode="coplanar"] .oh-float-tilt img {
-  filter:
-    drop-shadow(0 0 11px rgba(18, 204, 232, .44))
-    drop-shadow(0 5px 12px rgba(8, 24, 38, .14));
-}
-
-.oh-float-device[data-oh-mode="coplanar"] .oh-float-shadow {
-  display: none;
 }
 
 /* ---------- Proximity Hover / Click Zones (01-04) ---------- */
@@ -516,7 +490,6 @@ html.fusion-js .page-index .fusion-stage.is-interactive
 @media (prefers-reduced-motion: reduce) {
   .oh-beacon::after,
   .oh-float-device.is-floating .oh-float-lift,
-  .oh-float-device[data-oh-mode="coplanar"].is-floating .oh-float-lift,
   .oh-robot-fx.is-visible .oh-dome-orbit,
   .oh-robot-fx.is-visible .oh-neural-stream,
   .oh-robot-fx.is-visible .oh-joint-node,
